@@ -1,0 +1,355 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #FAFAFA;
+
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    background: #283593;
+    border-bottom: 1px solid #21015d;
+    padding: 1rem 0;
+    height: 10vh;
+    padding: 1rem 0 0 0;
+    /* height: 10vh; */
+    /* On enlève la hauteur fixe pour plus de flexibilité */
+}
+
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .container .logo {
+
+    height: 3em;
+    border-radius: 100px;
+
+}
+
+header .container .logo img {
+
+    height: 100%;
+    border-radius: 100px;
+
+}
+
+header .search-icônes {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    width: 70%;
+    justify-content: space-between
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+
+}
+
+header nav li {
+    margin-left: 1.5rem;
+}
+
+header nav a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #eff0f1;
+}
+
+main h2 {
+    border-bottom: 2px solid #8E24AA;
+    padding-bottom: 0.5rem;
+}
+
+.produits-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.produit-carte {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.produit-carte .description {
+    font-size: 0.9rem;
+    /* Texte un peu plus petit */
+    color: #666;
+    /* Couleur grise */
+    margin: 0 1rem 1rem 1rem;
+    /* Marge (haut, droite, bas, gauche) */
+    flex-grow: 1;
+    /* Pousse le prix et le bouton vers le bas */
+}
+
+.produit-carte img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.produit-carte h3 {
+    font-size: 1.25rem;
+    margin: 1rem;
+}
+
+.produit-carte .prix {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: rgb(107, 9, 51);
+    margin: 0 1rem 1rem 1rem;
+}
+
+.btn-ajout-panier {
+    display: block;
+    background: #8E24AA;
+    color: #fff;
+    text-align: center;
+    padding: 0.75rem;
+    margin: 1rem;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+footer {
+    background: #CFD6EA;
+    color: #141313;
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* --- Barre de Recherche --- */
+.search-container {
+    margin: 2rem 0;
+    /* Espace au-dessus et en-dessous */
+    text-align: center;
+    /* Centrer le formulaire */
+    border-radius: 20%;
+
+}
+
+.search-container form {
+    display: inline-flex;
+    /* Aligner l'input et le bouton */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+    border-color: #21015d;
+
+}
+
+.search-container input[type="text"] {
+    padding: 0.75rem 1rem;
+    border: none;
+    font-size: 1rem;
+    min-width: 300px;
+    /* Largeur minimale */
+}
+
+.search-container button[type="submit"] {
+    padding: 0.75rem 1.5rem;
+    background-color: #243daa;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+
+}
+
+.search-container button[type="submit"]:hover {
+    background-color: #3f24aa;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+
+@media (max-width: 768px) {
+    main {
+        margin-top: 100px;
+    }
+
+    /* --- Header --- */
+    header .container {
+        flex-direction: row;
+        /* Empiler logo, recherche, nav verticalement */
+        align-items: center;
+        /* Centrer les éléments empilés */
+        padding-bottom: 1rem;
+        /* Ajouter un peu d'espace en bas */
+    }
+
+    header .search-icônes {
+        display: flex;
+        flex-direction: column;
+        width: 80%;
+
+
+
+    }
+
+    .search-container {
+        width: 90%;
+        /* Occupe plus de largeur sur mobile */
+        margin: 1em 0;
+        /* Espace vertical */
+        order: 2;
+        /* La recherche vient après le logo */
+        margin-top: 2em;
+
+        /* Mettre la barre de recherche après le logo et avant la nav visuellement si nécessaire */
+    }
+
+    .search-container form {
+        max-width: none;
+        /* Occupe toute la largeur du container */
+    }
+
+    header nav {
+        margin-top: 1em;
+        /* Espace au-dessus de la nav */
+        width: 100%;
+        order: 3;
+        /* La navigation vient en dernier */
+        margin-top: -1em;
+    }
+
+    header nav ul {
+        justify-content: center;
+        /* Centrer les liens */
+        gap: 15px;
+
+    }
+
+    header nav li {
+        margin: 0.5em;
+        /* Ajuster l'espacement des liens */
+    }
+
+    /* --- Grille des Produits --- */
+    .produits-liste {
+        grid-template-columns: 1fr;
+        /* Une seule colonne sur mobile */
+        gap: 1em;
+        /* Réduire l'espace entre les produits */
+    }
+
+    .produit-carte img {
+        height: 250px;
+        /* On peut ajuster la hauteur de l'image si besoin */
+    }
+
+    /* --- Formulaires (Login, Register, Admin) --- */
+    .login-container,
+    .dashboard-container {
+        width: 90%;
+        /* Occupe plus d'espace */
+        margin: 2rem auto;
+        /* Réduire la marge verticale */
+        padding: 1.5rem;
+        /* Réduire le padding */
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        /* Une seule colonne pour les formulaires admin */
+    }
+
+    .btn-submit {
+        grid-column: span 1;
+        /* S'assurer que le bouton prend une colonne */
+    }
+
+    /* --- Tableaux (Panier, Admin) --- */
+    .panier-container,
+    .dashboard-container {
+        /* Permettre le défilement horizontal si le tableau est trop large */
+        overflow-x: auto;
+    }
+
+    .panier-table,
+    .admin-product-table {
+        min-width: 600px;
+        /* Force une largeur minimale pour rendre le scroll utile */
+        font-size: 0.9rem;
+        /* Réduire un peu la police dans les tableaux */
+    }
+
+    .panier-table th,
+    .panier-table td,
+    .admin-product-table th,
+    .admin-product-table td {
+        padding: 0.75rem 0.5rem;
+        /* Réduire le padding des cellules */
+    }
+
+    /* --- Panier Actions --- */
+    .panier-actions {
+        display: flex;
+        flex-direction: column;
+        /* Empile les boutons verticalement */
+        gap: 1rem;
+        /* Espace entre les boutons */
+        margin-top: 2rem;
+    }
+
+    .panier-actions a {
+        margin: 0 !important;
+        white-space: nowrap;
+        /* Empêche le texte de passer à la ligne */
+        /* Annule la marge en ligne pour un alignement parfait */
+    }
+
+    /* --- Footer --- */
+    footer .container {
+        width: 90%;
+    }
+}
+
+/* Styles pour les écrans très petits (moins de 480px) */
+
+header h1 {
+    font-size: 1.5em;
+    /* Réduire la taille du titre */
+}
+
+.search-container input[type="text"] {
+    min-width: unset;
+    /* Enlever la largeur minimale */
+    font-size: 1em;
+}
+
+.search-container button[type="submit"] {
+    font-size: 1em;
+    padding: 10px 15px;
+}
+
+.produit-carte h3 {
+    font-size: 1.1em;
+}
+
+.produit-carte .prix {
+    font-size: 1.2em;
+}
+
+.panier-total {
+    font-size: 1.2em;
+}
